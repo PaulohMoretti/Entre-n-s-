@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entre Nós | Conexão e diálogo</title>
+<style>
+:root{--bg:#fff8fa;--card:#fff;--ink:#30232b;--muted:#806f79;--pink:#d85b89;--pink2:#f8dce7;--line:#f0e3e9;--green:#34856b;--red:#c45b65;--gold:#b47b32;--shadow:0 14px 40px #4b19300e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#fde8ef 0,transparent 32%),var(--bg);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}.wrap{max-width:850px;margin:auto;padding:26px 17px 70px}.brand{font-weight:800;letter-spacing:.08em;color:var(--pink);font-size:13px;text-transform:uppercase}.hero{text-align:center;padding:36px 12px 25px}.hero .heart{font-size:38px}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,54px);line-height:1.04;margin:12px 0}.hero p{color:var(--muted);max-width:570px;margin:12px auto}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin:16px 0}.hidden{display:none!important}.eyebrow{color:var(--pink);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.btn{border:0;border-radius:999px;background:var(--pink);color:white;font-weight:750;padding:14px 23px;font-size:15px;cursor:pointer;box-shadow:0 8px 18px #d85b8930}.btn.secondary{background:white;color:var(--pink);border:1px solid var(--pink2);box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.center{text-align:center}.field{display:grid;gap:7px;margin:14px 0}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}.progress{height:7px;background:#f5e9ee;border-radius:9px;overflow:hidden;margin:12px 0 22px}.progress span{display:block;height:100%;background:var(--pink);width:0;transition:.25s}.q{font-size:20px;font-weight:750;line-height:1.3;margin:10px 0 18px}.answers{display:grid;gap:9px}.answer{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:13px;border-radius:13px;cursor:pointer}.answer:has(input:checked){border-color:var(--pink);background:#fff4f8}.answer input{accent-color:var(--pink);width:18px;height:18px}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}.muted{color:var(--muted);font-size:14px}.pill{display:inline-block;border-radius:99px;padding:5px 10px;background:var(--pink2);color:#9e3e66;font-size:12px;font-weight:750}.score{font-size:64px;font-weight:850;letter-spacing:-.06em;color:var(--pink);line-height:1}.meter{height:10px;background:#f4e8ed;border-radius:9px;overflow:hidden;margin:8px 0 18px}.meter span{display:block;height:100%;background:linear-gradient(90deg,#e98caf,#c94f80);border-radius:9px}.metric{padding:15px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.metrichead{display:flex;justify-content:space-between;gap:10px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:#fff8fa;border:1px solid var(--line);padding:15px;border-radius:15px}.mini b{display:block;font-size:21px}.taggreen{color:var(--green)}.tagred{color:var(--red)}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.mode-option{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer}.mode-option:has(input:checked){border-color:var(--pink);background:#fff4f8}.mode-option input{accent-color:var(--pink);margin-top:4px}.mode-option small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.note{background:#fff8e9;border:1px solid #f2e5c7;border-radius:14px;padding:13px;color:#725b35;font-size:13px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:560px){.card{padding:19px}.grid,.mode-options{grid-template-columns:1fr}.nav .btn{padding:12px 17px}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">♡ Entre Nós</div>
+<section id="intro" class="hero"><div class="heart">💗</div><h1>O que faz de vocês<br>um bom time?</h1><p>Uma experiência leve de autoconhecimento a dois. Descubram onde suas percepções se encontram e quais conversas podem aproximar vocês.</p><button class="btn" onclick="start()">Começar análise</button><p class="muted">Escolham entre uma experiência rápida ou uma análise completa e mais profunda.</p></section>
+<section id="setup" class="card hidden"><div class="eyebrow">Antes de começar</div><h2>Como vocês querem responder?</h2>
+<div class="mode-options">
+<label class="mode-option"><input type="radio" name="mode" value="same" checked onchange="setMode('same')"><span><b>📱 No mesmo aparelho</b><small>Uma pessoa responde e depois passa o celular para a outra.</small></span></label>
+<label class="mode-option"><input type="radio" name="mode" value="invite" onchange="setMode('invite')"><span><b>🔗 Em aparelhos diferentes</b><small>Cada pessoa responde no próprio celular, usando um link de convite.</small></span></label>
+</div>
+<div id="modeInfo" class="note">Modo disponível agora: as duas pessoas respondem no mesmo aparelho, uma depois da outra.</div>
+<h2>Escolham a experiência</h2><div class="mode-options"><label class="mode-option"><input type="radio" name="depth" value="quick" checked onchange="setDepth('quick')"><span><b>⚡ Teste rápido</b><small>Perguntas objetivas e resultado direto.</small></span></label><label class="mode-option"><input type="radio" name="depth" value="complete" onchange="setDepth('complete')"><span><b>💬 Teste completo</b><small>Respostas abertas, gostos, necessidades e uma leitura aprofundada por IA quando conectada.</small></span></label></div><p class="muted" id="depthInfo">O teste rápido usa perguntas objetivas.</p><h2>Quem vai participar?</h2><div class="field"><label>Nome da primeira pessoa</label><input id="nameA" maxlength="24" placeholder="Ex.: Alex"></div><div class="field"><label>Nome da segunda pessoa</label><input id="nameB" maxlength="24" placeholder="Ex.: Sam"></div><p class="muted" id="privacyInfo">No teste rápido, as respostas ficam somente nesta sessão do navegador. No teste completo, as respostas (sem os nomes) serão enviadas ao Google Gemini por uma conexão segura para produzir a análise.</p><div class="note">Participem por vontade própria. No teste completo, só continuem se as duas pessoas concordarem com o envio das respostas ao Google Gemini. Não incluam senhas, endereços, dados íntimos ou informações que não queiram compartilhar. O resultado é uma atividade de reflexão e entretenimento, não uma avaliação clínica.</div><label class="answer" style="margin:14px 0"><input id="aiConsent" type="checkbox"><span>As duas pessoas estão cientes e concordam com o envio das respostas do teste completo ao Gemini para análise.</span></label><button class="btn" onclick="beginPerson(0)">Continuar</button></section>
+<section id="quiz" class="card hidden"><div class="eyebrow" id="who"></div><div class="progress"><span id="bar"></span></div><div class="muted" id="counter"></div><div class="q" id="question"></div><div class="muted" id="questionHelp"></div><div class="answers" id="answers"></div><div class="nav"><button class="btn secondary" onclick="prev()" id="back">Voltar</button><button class="btn" onclick="next()" id="forward" disabled>Próxima</button></div></section>
+<section id="handoff" class="card hidden center"><div style="font-size:36px">🔒</div><h2>Vez da segunda pessoa</h2><p class="muted">Passe o aparelho para <b id="secondName"></b>. As respostas da primeira pessoa não serão exibidas nesta etapa.</p><button class="btn" onclick="beginPerson(1)">Começar minha parte</button></section>
+<section id="results" class="hidden"><div class="hero"><div class="heart">✨</div><div class="eyebrow">Relatório de vocês</div><h1 id="coupleTitle">Uma dupla em construção</h1><p id="summary"></p></div><div class="card center"><div class="eyebrow">Clima da relação percebido pelo casal</div><div class="score" id="overall">0%</div><p class="muted">Média das respostas individuais sobre comunicação, confiança, afeto e parceria. Não é uma nota de compatibilidade.</p><div class="grid"><div class="mini"><span class="muted">Alinhamento de percepções</span><b id="alignment">0%</b><span class="muted">Quanto as respostas se aproximam</span></div><div class="mini"><span class="muted">Maior diferença</span><b id="gapArea">—</b><span class="muted" id="gapValue">Tema para escuta e conversa</span></div></div></div><div class="card"><h2>Panorama por dimensão</h2><p class="muted">Cada dimensão mostra duas coisas: como vocês avaliam aquele aspecto da relação e o quanto suas percepções se aproximam.</p><div id="dimensions"></div></div><div class="grid" id="insights"></div><div class="card"><h2>Uma leitura da dinâmica</h2><p id="aiStatus" class="muted"></p><p id="interpretation"></p><p id="aiStrengths"></p><p id="aiAttention"></p><h3>Uma conversa que pode aproximar</h3><p id="conversation"></p><div class="note">Este resultado é um exercício de reflexão e entretenimento. Não é teste psicológico, diagnóstico, previsão de término ou medida científica de qualidade do relacionamento. A IA pode interpretar respostas de forma imperfeita; conversem sobre o que fizer sentido e desconsiderem o que não representar vocês. No teste completo, as respostas (sem os nomes informados no cadastro) são enviadas ao Google Gemini para análise.</div></div><div class="center"><button class="btn" onclick="window.print()">Salvar relatório em PDF</button> <button class="btn secondary" onclick="location.reload()">Refazer teste</button></div></section>
+<div class="footer">Entre Nós · Um convite para conversar melhor</div></main>
+<script>
+const questions=[
+['Comunicação','Quando algo me incomoda, consigo falar sobre isso com meu par.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Comunicação','Durante um desentendimento, consigo ouvir sem interromper ou atacar.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Comunicação','Sinto que meu par realmente considera o que digo.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Confiança','Consigo ser honesto(a) sobre meus sentimentos sem medo de julgamento.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Confiança','Respeitamos a privacidade e os limites individuais um do outro.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Confiança','Quando fazemos combinados, geralmente podemos contar um com o outro.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Afeto','Demonstro carinho de uma forma que meu par consegue perceber.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Afeto','Sinto que recebo carinho e reconhecimento no dia a dia.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Afeto','Reservamos momentos de qualidade para estar juntos.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Valores e planos','Temos ideias compatíveis sobre prioridades para o futuro.', 'Discordo totalmente','Discordo','Nem concordo nem discordo','Concordo','Concordo totalmente'],
+['Valores e planos','Conseguimos conversar sobre dinheiro, trabalho e responsabilidades.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Valores e planos','Nossos planos individuais podem coexistir com os planos do casal.', 'Discordo totalmente','Discordo','Nem concordo nem discordo','Concordo','Concordo totalmente'],
+['Conflitos','Depois de uma discussão, buscamos reparar o que ficou machucado.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Conflitos','Conseguimos discordar sem humilhação, ameaça ou desrespeito.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Conflitos','Sinto que os problemas são enfrentados pelos dois, não por apenas um.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Individualidade','Tenho espaço para manter amizades, interesses e momentos só meus.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Individualidade','Meu par apoia meus objetivos pessoais, mesmo quando são diferentes dos dele(a).', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Diversão e parceria','Conseguimos rir juntos e aproveitar coisas simples.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Diversão e parceria','Quando surge um imprevisto, tendemos a agir como equipe.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre'],
+['Diversão e parceria','Sinto que posso ser eu mesmo(a) nesta relação.', 'Nunca','Quase nunca','Às vezes','Na maioria das vezes','Sempre']
+];
+const groups=[...new Set(questions.map(q=>q[0]))];
+const completeQuestions=[
+{group:'Comunicação',type:'text',q:'Quando algo te magoa, como você costuma demonstrar isso? Pode escrever do seu jeito, sem se preocupar com gramática.' ,hint:'Vale responder com gírias, abreviações ou exemplos.'},
+{group:'Afeto',type:'like',q:'No dia a dia, como você se sente em relação a demonstrações de carinho?',opts:['Gosto muito','Gosto','Tanto faz','Não gosto muito','Não gosto']},
+{group:'Tempo juntos',type:'multi',q:'O que você mais gosta de fazer junto com seu par? Escolha até 3.',opts:['Conversar por horas','Assistir filmes ou séries','Sair para passear','Ficar em casa juntinhos','Jogar ou fazer atividades','Conhecer lugares novos','Cozinhar ou comer juntos','Fazer planos para o futuro']},
+{group:'Necessidades',type:'multi',q:'O que você mais sente falta no relacionamento atualmente? Escolha até 3.',opts:['Mais atenção no dia a dia','Mais conversas profundas','Mais carinho e contato físico','Mais tempo de qualidade','Mais demonstrações de reconhecimento','Mais iniciativa e parceria','Mais surpresas e momentos especiais','Não sinto falta de algo importante']},
+{group:'Conflitos',type:'text',q:'Quando vocês discordam, o que geralmente acontece? O que você gostaria que fosse diferente?'},
+{group:'Conexão',type:'text',q:'Conte uma coisa pequena que seu par faz e que te faz sentir amado(a), mesmo que ele(a) nem perceba.'},
+{group:'Preferências',type:'like',q:'Você gosta de conversar sobre sentimentos e sobre a relação?',opts:['Gosto muito','Gosto','Depende do momento','Não gosto muito','Não gosto']},
+{group:'Expectativas',type:'multi',q:'O que você considera mais importante para se sentir bem em uma relação? Escolha até 3.',opts:['Confiança','Lealdade','Humor e leveza','Diálogo','Carinho','Liberdade e individualidade','Planos em comum','Respeito nos conflitos']},
+{group:'Visão do casal',type:'text',q:'Se pudesse melhorar uma única coisa entre vocês, qual seria? Por quê?'}
+];
+let names=['',''],answers=[[],[]],person=0,index=0,mode='same',depth='quick';
+function activeQuestions(){return depth==='complete'?completeQuestions:questions}
+function setDepth(v){depth=v;document.getElementById('depthInfo').textContent=v==='complete'?'O teste completo mistura respostas abertas e escolhas e recebe uma análise contextual por IA.':'O teste rápido usa perguntas objetivas e entrega um panorama mais direto.';document.getElementById('privacyInfo').textContent=v==='complete'?'No teste completo, as respostas e escolhas (sem os nomes) serão enviadas ao Google Gemini por uma conexão segura para produzir a análise.':'No teste rápido, as respostas ficam somente nesta sessão do navegador e não são enviadas a um modelo de IA.';}
+function setMode(value){mode=value;const info=document.getElementById('modeInfo');if(value==='same'){info.textContent='Modo disponível agora: as duas pessoas respondem uma depois da outra no mesmo aparelho.';}else{info.textContent='Modo por convite planejado: cada pessoa receberá um link individual. Para sincronizar respostas entre celulares, será necessário adicionar um banco de dados. Por enquanto, usem o modo mesmo aparelho.';document.querySelector('input[name=mode][value=same]').checked=true;mode='same';}setDepth(depth);}
+function show(id){['intro','setup','quiz','handoff','results'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function start(){show('setup')}
+function beginPerson(p){if(p===0&&depth==='complete'&&!document.getElementById('aiConsent').checked){alert('No teste completo, as duas pessoas precisam concordar com o envio das respostas ao Gemini.');return}person=p;index=0;show('quiz');render()}
+function render(){let qs=activeQuestions(),q=qs[index];document.getElementById('who').textContent='Respostas de '+names[person]+' · '+(q.group||q[0]);document.getElementById('counter').textContent=`Pergunta ${index+1} de ${qs.length}`;document.getElementById('bar').style.width=((index+1)/qs.length*100)+'%';document.getElementById('question').textContent=q.q||q[1];let box=document.getElementById('answers');box.innerHTML='';let saved=answers[person][index];
+ if(q.type==='text'){let ta=document.createElement('textarea');ta.rows=5;ta.maxLength=1200;ta.placeholder='Escreva livremente. Pode usar gírias, abreviações e seu jeito normal de falar.';ta.style.cssText='width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;font:inherit;resize:vertical';ta.value=saved||'';ta.oninput=()=>{answers[person][index]=ta.value;document.getElementById('forward').disabled=!ta.value.trim()};box.append(ta);document.getElementById('questionHelp').textContent=q.hint||'Não existe resposta certa. Seja sincero(a) e escreva do seu jeito.';}
+ else {document.getElementById('questionHelp').textContent=q.type==='multi'?'Selecione até 3 opções.': 'Escolha a opção que melhor representa você. Se nenhuma combinar, marque a opção para escrever sua própria resposta.';let opts=q.opts||(q.slice(2));opts.forEach((label,i)=>{let l=document.createElement('label');l.className='answer';let inp=document.createElement('input');inp.type=q.type==='multi'?'checkbox':'radio';inp.name='answer';inp.value=q.type==='multi'?label:String(i+1);inp.checked=q.type==='multi'?(saved||[]).includes(label):saved===i+1;inp.onchange=()=>{if(q.type==='multi'){let vals=[...box.querySelectorAll('input:checked')].map(x=>x.value);if(vals.length>3){inp.checked=false;return}answers[person][index]=vals;document.getElementById('forward').disabled=vals.length===0}else{answers[person][index]=i+1;document.getElementById('forward').disabled=false}};l.append(inp,document.createTextNode(label));box.append(l)});
+ if(q.type!=='multi'){let customLabel=document.createElement('label');customLabel.className='answer';let custom=document.createElement('input');custom.type='radio';custom.name='answer';custom.value='custom';custom.checked=typeof saved==='string'&&saved.startsWith('custom:');customLabel.append(custom,document.createTextNode('Nenhuma dessas opções. Quero responder com minhas palavras.'));box.append(customLabel);let ta=document.createElement('textarea');ta.rows=4;ta.maxLength=1200;ta.placeholder='Escreva sua resposta do seu jeito...';ta.style.cssText='width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;font:inherit;resize:vertical;margin-top:10px';ta.value=custom.checked?saved.slice(7):'';ta.hidden=!custom.checked;custom.onchange=()=>{ta.hidden=false;answers[person][index]='custom:'+ta.value;document.getElementById('forward').disabled=!ta.value.trim();ta.focus()};ta.oninput=()=>{answers[person][index]='custom:'+ta.value;document.getElementById('forward').disabled=!ta.value.trim()};box.append(ta)} }
+ document.getElementById('forward').disabled=q.type==='text'?!String(saved||'').trim():q.type==='multi'?!(saved||[]).length:typeof saved==='string'&&saved.startsWith('custom:')?!saved.slice(7).trim():!saved;document.getElementById('forward').textContent=index===qs.length-1?(person===0?'Concluir minha parte':'Ver resultado'):'Próxima';document.getElementById('back').disabled=index===0}
+function prev(){if(index>0){index--;render()}}
+function next(){if(!answers[person][index])return;if(index<activeQuestions().length-1){index++;render();return}if(person===0){names[0]=document.getElementById('nameA').value.trim()||'Pessoa 1';names[1]=document.getElementById('nameB').value.trim()||'Pessoa 2';document.getElementById('secondName').textContent=names[1];show('handoff')}else{calculate()}}
+function calculate(){
+ show('results');
+ document.getElementById('aiStatus').textContent='';
+ document.getElementById('aiStrengths').textContent='';
+ document.getElementById('aiAttention').textContent='';
+ document.getElementById('coupleTitle').textContent=names[0]+' + '+names[1];
+ const clamp=n=>Math.max(0,Math.min(100,n));
+ const mean=arr=>arr.reduce((a,b)=>a+b,0)/arr.length;
+ if(depth==='quick'){
+  const rows=groups.map(g=>{
+   const ids=questions.map((q,i)=>q[0]===g?i:-1).filter(i=>i>=0);
+   const va=ids.map(i=>answers[0][i]).filter(v=>typeof v==='number');
+   const vb=ids.map(i=>answers[1][i]).filter(v=>typeof v==='number');
+   if(!va.length||!vb.length)return null;
+   const a=mean(va), b=mean(vb);
+   const climate=clamp(Math.round(((a+b)/2-1)/4*100));
+   const alignment=clamp(Math.round((1-Math.abs(a-b)/4)*100));
+   return {g,ids,a,b,climate,alignment,gap:Math.abs(a-b)};
+  }).filter(Boolean);
+  const numericA=answers[0].filter(v=>typeof v==='number'), numericB=answers[1].filter(v=>typeof v==='number');
+  const allA=numericA.length?mean(numericA):null, allB=numericB.length?mean(numericB):null;
+  const climate=allA!==null&&allB!==null?clamp(Math.round(((allA+allB)/2-1)/4*100)):null;
+  const paired=questions.map((q,i)=>[answers[0][i],answers[1][i]]).filter(pair=>typeof pair[0]==='number'&&typeof pair[1]==='number');
+  const alignment=paired.length?clamp(Math.round((1-mean(paired.map(pair=>Math.abs(pair[0]-pair[1])))/4)*100)):null;
+  document.getElementById('overall').textContent=climate===null?'Sem pontuação':climate+'%';
+  document.getElementById('alignment').textContent=alignment===null?'Sem comparação':alignment+'%';
+  const biggestGap=[...rows].sort((x,y)=>y.gap-x.gap)[0]||{g:'Respostas abertas',gap:null};
+  document.getElementById('gapArea').textContent=biggestGap.g;
+  document.getElementById('gapValue').textContent=biggestGap.gap===null?'As respostas escritas não recebem pontuação automática.':'Diferença média de '+biggestGap.gap.toFixed(1).replace('.',',')+' ponto(s) na escala de 1 a 5';
+  const sorted=[...rows].sort((x,y)=>y.climate-x.climate);
+  document.getElementById('dimensions').innerHTML=rows.map(x=>`<div class="metric"><div class="metrichead"><span>${x.g}</span><span>${x.climate}% de avaliação positiva</span></div><div class="meter"><span style="width:${x.climate}%"></span></div><div class="muted">Alinhamento das percepções: ${x.alignment}% · Resposta média: ${x.a.toFixed(1).replace('.',',')} e ${x.b.toFixed(1).replace('.',',')}</div></div>`).join('');
+  const strongest=sorted[0]||{g:'Respostas abertas',climate:null}, lowest=sorted[sorted.length-1]||{g:'Respostas abertas',climate:null};
+  document.getElementById('insights').innerHTML=sorted.length?`<div class="mini"><span class="taggreen">✦ Ponto percebido mais positivamente</span><b>${strongest.g}</b><span class="muted">Média positiva de ${strongest.climate}% nas respostas</span></div><div class="mini"><span class="tagred">♡ Oportunidade de cuidado</span><b>${lowest.g}</b><span class="muted">Média positiva de ${lowest.climate}% nas respostas</span></div>`:'';
+  let climateText=climate===null?'Não foi calculada uma pontuação geral.':climate>=75?'Em média, vocês avaliaram positivamente os aspectos abordados.':climate>=50?'As respostas apontam experiências mistas: há aspectos positivos e outros que merecem atenção.':'As respostas indicam que alguns aspectos podem estar pesando para um ou para ambos. Vale conversar com cuidado e sem procurar culpados.';
+  let alignText=alignment===null?'':alignment>=80?'As percepções estão bastante próximas nas afirmações avaliadas.':alignment>=60?'Há uma combinação de percepções parecidas e diferenças relevantes.':'Vocês parecem vivenciar alguns aspectos da relação de maneiras diferentes. O primeiro passo é entender essas diferenças, sem presumir quem está certo.';
+  document.getElementById('summary').textContent='Este retrato combina a avaliação média que vocês fizeram da relação com as diferenças entre suas percepções. Leiam os indicadores como pistas para conversar, não como sentença sobre o casal.';
+  document.getElementById('interpretation').textContent=climateText+' '+alignText;
+  document.getElementById('conversation').textContent='“Quando pensamos em '+biggestGap.g.toLowerCase()+', percebo que talvez estejamos vivendo isso de formas diferentes. O que essa questão significa para você? O que eu poderia compreender melhor?” Cada pessoa pode responder sem interrupções e depois dizer o que entendeu da fala da outra.';
+ }else{
+  document.getElementById('overall').textContent='Leitura qualitativa';
+  document.getElementById('alignment').textContent='Sem nota';
+  document.getElementById('gapArea').textContent='Temas de conversa';
+  document.getElementById('gapValue').textContent='Identificados nas respostas abertas';
+  document.getElementById('dimensions').innerHTML='<p class="muted">O teste completo não transforma sentimentos e respostas abertas em notas. A análise considera o contexto das respostas.</p>';
+  document.getElementById('insights').innerHTML='';
+  document.getElementById('summary').textContent='Uma leitura conjunta das respostas, necessidades e expectativas de vocês.';
+  document.getElementById('interpretation').textContent='A IA está organizando as respostas para preparar uma leitura cuidadosa...';
+  document.getElementById('conversation').textContent='A sugestão de conversa aparecerá aqui.';
+  analyzeWithGemini();
+ }
+}
+function answerForAI(q,value){
+ if(value===undefined||value===null||value==='')return 'Não respondido';
+ if(typeof value==='string'&&value.startsWith('custom:'))return 'Resposta própria: '+value.slice(7);
+ if(q.type==='text')return String(value);
+ if(q.type==='multi')return Array.isArray(value)?value.join('; '):String(value);
+ if(typeof value==='number'&&q.opts)return q.opts[value-1]||String(value);
+ return String(value);
+}
+async function analyzeWithGemini(){
+ const status=document.getElementById('aiStatus');
+ status.textContent='✨ A IA está analisando as respostas. Isso pode levar alguns segundos...';
+ const payload={participants:completeQuestions.map((q,i)=>({question:q.q,category:q.group,person1:answerForAI(q,answers[0][i]),person2:answerForAI(q,answers[1][i])}))};
+ try{
+  const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Não foi possível concluir a análise.');
+  document.getElementById('interpretation').textContent=data.interpretation;
+  document.getElementById('aiStrengths').textContent='Pontos de conexão: '+data.strengths;
+  document.getElementById('aiAttention').textContent='Pontos que merecem cuidado: '+data.attentionPoints;
+  document.getElementById('conversation').textContent=data.conversation;
+  status.textContent='✓ Análise concluída pelo Gemini. Leiam como uma reflexão, não como um veredito.';
+ }catch(error){
+  status.textContent='Não foi possível obter a análise da IA: '+error.message+' Você ainda pode usar o relatório básico.';
+  document.getElementById('interpretation').textContent='A análise automática não ficou disponível nesta tentativa. As respostas continuam válidas e vocês podem conversar sobre elas usando as perguntas do questionário.';
+  document.getElementById('conversation').textContent='Cada pessoa pode escolher uma resposta que gostaria que a outra compreendesse melhor e explicar o motivo, sem interrupções.';
+ }
+}
+</script></body></html>
